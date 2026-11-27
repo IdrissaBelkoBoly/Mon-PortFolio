@@ -57,6 +57,10 @@ app.use((req, res, next) => {
 
 
 // Lancement du serveur
-app.listen(PORT, () => {
-console.log(`🚀 Serveur lancé sur http://localhost:${PORT}`);
-});
+if(process.env.NODE_ENV !== 'production') {
+  app.listen(PORT, () => {
+    console.log(`🚀 Serveur lancé sur http://localhost:${PORT}`);
+  });
+}
+
+export default app;
