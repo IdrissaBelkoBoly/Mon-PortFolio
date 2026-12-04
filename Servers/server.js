@@ -57,8 +57,9 @@ app.use((req, res, next) => {
 
 
 // Lancement du serveur
-if(process.env.VERCEL) {
-  app.listen(PORT, "0.0.0.0" , () => {
+const HOST = "0.0.0.0"
+if(!process.env.VERCEL) {
+  app.listen(PORT, HOST , () => {
     console.log(`🚀 Serveur lancé sur http://localhost:${PORT}`);
   });
 }
