@@ -1,7 +1,11 @@
 import axios from "axios";
 
+const API_BASE_URL =
+  process.env.REACT_APP_API_URL ||
+  "https://monportfolio-20dq64c3.back4.app/api";
+
 const API = axios.create({
-  baseURL: "http://localhost:5000/api", // adapte si besoin
+  baseURL: API_BASE_URL,
 });
 
 // AUTH
@@ -21,7 +25,6 @@ export const createSkill = (data) => API.post("/skills", data);
 
 // DELETE
 export const deleteSkill = (id) => API.delete(`/skills/${id}`);
-
 
 /* ================= PROJECTS ================= */
 
@@ -90,17 +93,13 @@ export const deleteEducation = (id, token) =>
 /* ================= CONTACT ================= */
 
 // SEND MESSAGE
-export const sendMessage = (data) =>
-  API.post("/contact-message", data);
+export const sendMessage = (data) => API.post("/contact-message", data);
 
 // GET ALL MESSAGES
-export const getMessages = () =>
-  API.get("/contact-message");
+export const getMessages = () => API.get("/contact-message");
 
 // DELETE MESSAGE
-export const deleteMessage = (id) =>
-  API.delete(`/contact-message/${id}`);
-
+export const deleteMessage = (id) => API.delete(`/contact-message/${id}`);
 
 /* ================= PROFILE ================= */
 
@@ -122,7 +121,6 @@ export const updateProfile = (data, token) =>
   });
 
 // GET ADMIN PROFILE
-export const getAdminProfile = () =>
-  API.get("/profile/admin");
+export const getAdminProfile = () => API.get("/profile/admin");
 
 export default API;
